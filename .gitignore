@@ -1,0 +1,17 @@
+# gradle
+.gradle/
+build/
+out/
+classes/
+
+# editors
+.idea/
+*.iml
+.vscode/
+bin/
+
+# fabric
+run/
+
+# os
+*.DS_Store

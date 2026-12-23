@@ -1,0 +1,50 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.19.7'
+}
+
+version = project.mod_version
+group = 'com.qshop.scoreboard'
+base { archivesName = 'qshop-scoreboard-bridge' }
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+    def qshopJar = file(project.findProperty('qshopJar') ?: "../platforms/fabric-26.4/build/libs/qshop-fabric-26.4.1-2.4.1.jar")
+    if (!qshopJar.exists()) {
+        throw new GradleException("QShop jar not found at ${qshopJar}. Build platforms/fabric-26.4 first or set -PqshopJar=<path>.")
+    }
+    implementation files(qshopJar)
+}
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(25) }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.encoding = 'UTF-8'
+}
+
+loom {
+    runs {
+        client { runDir 'run/client' }
+        server { runDir 'run/server' }
+    }
+}
+
+tasks.named('processResources') {
+    inputs.property 'version', version
+    filesMatching('fabric.mod.json') { expand 'version': project.version }
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+}
+
+tasks.named('jar') {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}

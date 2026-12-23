@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "qshop_scoreboard_bridge",
+  "version": "${version}",
+  "name": "QShop Scoreboard Bridge",
+  "description": "Syncs each player's QShop default currency balance and vanilla block and distance statistics to scoreboard objectives.",
+  "authors": [
+    "QLNPLUS"
+  ],
+  "license": "ARR",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.qshop.scoreboard.QShopScoreboardBridge"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "fabric-api": ">=0.170.0+26.4.1",
+    "qshop": ">=2.4.1"
+  }
+}
